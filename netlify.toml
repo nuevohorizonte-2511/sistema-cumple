@@ -1,12 +1,18 @@
+# Configuración de Netlify.
+# El frontend vive en `frontend/`, así que se fija como base del build.
+
 [build]
+  base = "frontend"
   command = "npm run build"
   publish = "dist"
 
+# Rutas SPA: cualquier ruta interna debe servir index.html.
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
 
+# El sitio contiene datos personales: no debe indexarse.
 [[headers]]
   for = "/*"
   [headers.values]

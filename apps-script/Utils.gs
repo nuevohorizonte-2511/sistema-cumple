@@ -203,10 +203,15 @@ function borrarProp_(clave) {
 
 /**
  * Devuelve el spreadsheet.
- * 1. Si existe SPREADSHEET_ID en las propiedades, se usa.
- * 2. Si el script está vinculado a una hoja, se detecta sola.
  *
- * En el caso normal (Extensiones → Apps Script) no hay que configurar nada.
+ * 1. Si existe SPREADSHEET_ID en las propiedades, se usa `openById`. Es la vía
+ *    fiable, porque los triggers y el Web App se ejecutan sin una hoja abierta
+ *    y `getActiveSpreadsheet()` devuelve null en ese contexto.
+ * 2. Si no hay ID pero sí una hoja activa (editor o menú de la hoja), se toma
+ *    esa y se guarda su ID para las ejecuciones futuras.
+ *
+ * Por eso basta con ejecutar `setupSheet()` una vez desde el editor: a partir
+ * de ahí el envío automático funciona aunque no haya nadie mirando la hoja.
  */
 function obtenerSpreadsheet_() {
   var id = prop_('SPREADSHEET_ID');
@@ -218,11 +223,19 @@ function obtenerSpreadsheet_() {
   } catch (e) {
     activo = null;
   }
-  if (activo) return activo;
+
+  if (activo) {
+    try {
+      setProp_('SPREADSHEET_ID', activo.getId());
+    } catch (e) {
+      // Si no se puede guardar, la llamada actual sigue funcionando.
+    }
+    return activo;
+  }
 
   throw apiError_(
     'ERROR_INTERNO',
-    'No se encontró la hoja. Abre Apps Script desde la hoja (Extensiones → Apps Script) o define SPREADSHEET_ID.',
+    'No se encontró la hoja. Ejecuta setupSheet() o configurarSpreadsheetId() una vez desde el editor de Apps Script.',
   );
 }
 

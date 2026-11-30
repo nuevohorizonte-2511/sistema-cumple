@@ -68,6 +68,13 @@ function obtenerOCrearHoja_(ss, nombre, cabeceras) {
 function setupSheet() {
   var ss = obtenerSpreadsheet_();
 
+  // Guarda el ID: los triggers se ejecutan sin hoja activa y necesitan openById.
+  try {
+    setProp_('SPREADSHEET_ID', ss.getId());
+  } catch (e) {
+    // No es bloqueante.
+  }
+
   // Cumpleaños
   var cumple = obtenerOCrearHoja_(ss, 'Cumpleaños', CABECERAS_CUMPLEANOS);
   var hojaC = cumple.hoja;
@@ -332,6 +339,7 @@ function verEstado() {
     var validacion = validarHoja_();
 
     lineas.push('Iglesia: ' + config.nombreIglesia);
+    lineas.push('ID de la hoja: ' + (prop_('SPREADSHEET_ID') || 'NO GUARDADO — ejecuta setupSheet()'));
     lineas.push('Frecuencia: ' + config.frecuencia + ' · ' + config.diaEnvio);
     lineas.push('Ventana del resumen: ' + config.diasAnticipacion + ' días');
     lineas.push('Destinatarios: ' + (config.destinatarios.join(', ') || 'NINGUNO (revisar Configuración)'));

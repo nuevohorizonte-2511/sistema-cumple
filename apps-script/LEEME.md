@@ -78,6 +78,11 @@ corridos un día.
 Esto crea las pestañas `Cumpleaños`, `Configuración` e `Historial`, con encabezados,
 validaciones y los valores por defecto.
 
+> **Importante:** además guarda el ID de la hoja en las propiedades del script. Sin eso,
+> el envío automático de los lunes fallaría con "No se encontró la hoja", porque un
+> trigger se ejecuta sin ninguna hoja abierta. Si alguna vez ves ese error, ejecuta
+> `setupSheet()` o `configurarSpreadsheetId()` de nuevo desde el editor.
+
 ---
 
 ## Paso 5 — Configurar destinatarios
@@ -195,7 +200,7 @@ Si el menú no aparece, recarga la hoja.
 | Los cambios de código no se aplican | Falta una **nueva versión** del despliegue | Implementar → Gestionar implementaciones → Nueva versión |
 | Los cumpleaños salen un día corrido | Zona horaria distinta entre hoja y proyecto | Pon `America/Lima` en ambos |
 | No llega el correo | Destinatarios vacíos o sin permiso de Gmail | Revisa `Configuración` y los permisos del paso 4 |
-| "No se encontró la hoja" | Script no vinculado | Ábrelo con Extensiones → Apps Script |
+| "No se encontró la hoja" | Falta el ID guardado (los triggers no tienen hoja activa) | Ejecuta `setupSheet()` o `configurarSpreadsheetId()` desde el editor |
 
 ---
 

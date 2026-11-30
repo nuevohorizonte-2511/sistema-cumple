@@ -8,14 +8,23 @@
 - Node 20 o superior en el entorno de build.
 
 ### 1.2 Configuración del sitio
-| Ajuste | Valor |
-|---|---|
-| Base directory | `frontend` |
-| Build command | `npm run build` |
-| Publish directory | `frontend/dist` |
 
-`frontend/netlify.toml` ya define el build, la redirección SPA y las cabeceras de
-seguridad. Si Netlify detecta el archivo, no hace falta repetir estos valores en la UI.
+El `netlify.toml` de la **raíz del repositorio** ya define todo:
+
+```toml
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+```
+
+Por eso, en la UI de Netlify, deja **Base directory vacío**. Si escribes `frontend`
+ahí, Netlify buscará el `.toml` dentro de `frontend/` y descartará el de la raíz.
+
+Las cabeceras de seguridad y la redirección SPA están duplicadas a propósito en
+`frontend/public/_headers` y `frontend/public/_redirects`: Netlify aplica esos dos
+archivos en cualquier forma de despliegue, incluso al arrastrar `dist` a mano, donde
+`netlify.toml` no se lee.
 
 ### 1.3 Variables de entorno
 

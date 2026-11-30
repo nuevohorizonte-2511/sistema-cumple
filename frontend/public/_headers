@@ -1,0 +1,18 @@
+# Cabeceras HTTP del sitio (formato de Netlify).
+#
+# Viven en `public/` a propósito: Netlify las copia al build y las aplica en
+# cualquier forma de despliegue, incluido el arrastre manual de `dist`, donde
+# `netlify.toml` no se lee.
+#
+# El sitio contiene datos personales: no debe indexarse ni incrustarse.
+
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# Los archivos con hash en el nombre no cambian nunca: caché larga.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

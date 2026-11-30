@@ -67,7 +67,10 @@ frontend/
       format.ts          Formateo de fechas en español
   public/
     robots.txt       Bloquea indexación
-  netlify.toml       Build, redirección SPA y cabeceras de seguridad
+    _headers         Cabeceras de seguridad (las aplica Netlify en cualquier despliegue)
+    _redirects       Rutas SPA
+
+netlify.toml         Build de Netlify (base = frontend)
 ```
 
 ---

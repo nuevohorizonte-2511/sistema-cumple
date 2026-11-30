@@ -1,5 +1,12 @@
 # Configuración de Netlify.
+#
 # El frontend vive en `frontend/`, así que se fija como base del build.
+# En la UI de Netlify deja "Base directory" VACÍO: si escribes `frontend` ahí,
+# Netlify buscaría este archivo dentro de `frontend/` y no lo encontraría.
+#
+# Las cabeceras de seguridad y la redirección SPA están además en
+# `frontend/public/_headers` y `frontend/public/_redirects`, que Netlify sí
+# aplica en cualquier tipo de despliegue (incluido el arrastre manual de `dist`).
 
 [build]
   base = "frontend"
@@ -11,18 +18,3 @@
   from = "/*"
   to = "/index.html"
   status = 200
-
-# El sitio contiene datos personales: no debe indexarse.
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-    X-Frame-Options = "DENY"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
-
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"

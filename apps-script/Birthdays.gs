@@ -5,6 +5,18 @@
  * nacimiento ni las observaciones.
  */
 
+/**
+ * ¿La fila está activa?
+ *
+ * Una celda vacía cuenta como activa: al añadir filas nuevas el desplegable de
+ * estado aún no tiene valor, y ocultar a esa persona sería peor que mostrarla.
+ * "Inactivo" (o cualquier otro valor) sí excluye.
+ */
+function esActivo_(valor) {
+  var estado = normalizar_(valor);
+  return estado === '' || estado === 'activo';
+}
+
 function extraerDiaMes_(crudo, texto) {
   // 1) Se prefiere el texto mostrado en la hoja: es inmune a desajustes de
   //    zona horaria entre el spreadsheet y el script.
@@ -56,17 +68,19 @@ function leerCumpleanos_() {
       var id = String(valores[i][0] || textos[i][0] || '').trim();
       var nombres = String(valores[i][1] || '').trim();
       var apellidos = String(valores[i][2] || '').trim();
-      var estado = normalizar_(valores[i][4]);
       var textoFecha = textos[i][3];
 
       // Fila totalmente vacía: se ignora en silencio.
       if (!id && !nombres && !apellidos && !String(textoFecha || '').trim()) continue;
 
-      if (estado && estado !== 'activo') {
+      if (!esActivo_(valores[i][4])) {
         invalidas++;
         continue;
       }
-      if (!nombres || !apellidos) {
+      // Basta con uno de los dos: es habitual registrar solo el nombre.
+      // El menú "Validar hoja" sigue avisando de los apellidos que falten,
+      // pero la persona nunca desaparece del panel en silencio.
+      if (!nombres && !apellidos) {
         invalidas++;
         continue;
       }
@@ -147,7 +161,6 @@ function validarHoja_() {
     var id = String(valores[i][0] || '').trim();
     var nombres = String(valores[i][1] || '').trim();
     var apellidos = String(valores[i][2] || '').trim();
-    var estado = normalizar_(valores[i][4]);
 
     if (!id && !nombres && !apellidos && !String(textos[i][3] || '').trim()) continue;
 
@@ -155,10 +168,12 @@ function validarHoja_() {
     if (!nombres || !apellidos) problemas.push('Fila ' + fila + ': falta nombre o apellido');
 
     var dm = extraerDiaMes_(valores[i][3], textos[i][3]);
-    if (!dm || !esCumpleValido_(dm.dia, dm.mes)) problemas.push('Fila ' + fila + ': fecha inválida');
+    var fechaOk = Boolean(dm) && esCumpleValido_(dm.dia, dm.mes);
+    if (!fechaOk) problemas.push('Fila ' + fila + ': fecha inválida');
 
-    if (estado !== 'activo') problemas.push('Fila ' + fila + ': estado "' + (estado || 'vacío') + '"');
-    else activos++;
+    // "Activos" cuenta exactamente las filas que el panel muestra, para que
+    // el número del menú y el de la web coincidan.
+    if (esActivo_(valores[i][4]) && (nombres || apellidos) && fechaOk) activos++;
   }
 
   return { activos: activos, problemas: problemas, total: valores.length };

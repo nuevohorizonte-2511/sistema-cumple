@@ -346,7 +346,7 @@ function verEstado() {
     lineas.push('Próximo envío: ' + proximoEnvio_(hoy, config));
     lineas.push('');
     lineas.push('Registros activos: ' + validacion.activos);
-    lineas.push('Problemas detectados: ' + validacion.problemas.length);
+    lineas.push('Filas por revisar: ' + validacion.problemas.length);
     lineas.push('Usuarios configurados: ' + leerUsuarios_().length);
     lineas.push('Trigger diario: ' + (tieneTrigger_() ? 'instalado' : 'FALTA — ejecuta installDailyTrigger()'));
     lineas.push('Última ejecución: ' + (prop_('ULTIMA_EJECUCION') || 'sin registros'));
@@ -356,13 +356,22 @@ function verEstado() {
 
   var texto = lineas.join('\n');
   Logger.log(texto);
+  return texto;
+}
 
+/**
+ * Versión para el menú de la hoja: muestra el estado en un diálogo.
+ *
+ * El diálogo NO va dentro de `verEstado` a propósito: al ejecutar esa función
+ * desde el editor, `SpreadsheetApp.getUi()` se queda esperando una ventana que
+ * no llega a mostrarse y la ejecución termina en timeout a los 6 minutos.
+ */
+function menuVerEstado() {
+  var texto = verEstado();
   try {
     SpreadsheetApp.getUi().alert('Estado del sistema\n\n' + texto);
   } catch (e) {
-    // Sin UI disponible.
+    // Sin UI disponible: el texto ya está en el registro de ejecución.
   }
-
-  return texto;
 }
 

@@ -200,6 +200,10 @@ export async function handleMock<T>(action: string, payload: Record<string, unkn
     case 'logout':
       return {} as T
 
+    case 'refresh':
+      requireToken(payload)
+      return { actualizado: true } as T
+
     case 'birthdays': {
       requireToken(payload)
       const personas = personasDemo()

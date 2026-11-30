@@ -68,6 +68,8 @@ export const api = {
   logout: (token: string) => call<Record<string, never>>('logout', { token }),
   birthdays: (token: string) => call<BirthdaysData>('birthdays', { token }),
   config: (token: string) => call<ConfigData>('config', { token }),
+  /** Invalida la caché del backend para que la próxima lectura vea la hoja actual. */
+  refresh: (token: string) => call<{ actualizado: boolean }>('refresh', { token }),
   history: (token: string, filtros: Record<string, unknown> = {}) =>
     call<HistoryData>('history', { token, ...filtros }),
   preview: (token: string) => call<PreviewData>('preview', { token }),

@@ -17,7 +17,7 @@ function onOpen() {
       .addSeparator()
       .addItem('Refrescar caché', 'menuRefrescarCache')
       .addItem('Instalar trigger diario', 'installDailyTrigger')
-      .addItem('Ver estado', 'verEstado')
+      .addItem('Ver estado', 'menuVerEstado')
       .addToUi();
   } catch (e) {
     // En un script no vinculado a una hoja no hay UI. Se ignora.
@@ -39,7 +39,7 @@ function menuValidarHoja() {
   if (v.problemas.length === 0) {
     lineas.push('No se encontraron problemas.');
   } else {
-    lineas.push('Problemas detectados (' + v.problemas.length + '):');
+    lineas.push('Filas por revisar (' + v.problemas.length + '):');
     for (var i = 0; i < Math.min(v.problemas.length, 40); i++) lineas.push('· ' + v.problemas[i]);
     if (v.problemas.length > 40) lineas.push('… y ' + (v.problemas.length - 40) + ' más.');
   }

@@ -55,6 +55,13 @@ function doPost(e) {
         datos = configPublica_();
         break;
 
+      // Fuerza a releer la hoja: el panel deja de esperar los 5 minutos de caché.
+      case 'refresh':
+        requireAuth_(payload.token);
+        invalidarCache_();
+        datos = { actualizado: true };
+        break;
+
       case 'history':
         requireAuth_(payload.token);
         datos = obtenerHistorial_(payload);

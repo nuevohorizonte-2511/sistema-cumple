@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Cake, CalendarDays, Clock3, Mail, PartyPopper, RefreshCw, Send } from 'lucide-react'
+import { ArrowRight, Cake, CalendarDays, Clock3, Mail, PartyPopper, RefreshCw, Send, TriangleAlert } from 'lucide-react'
 import { BirthdayRow } from '../components/BirthdayRow'
 import { MonthCalendar } from '../components/MonthCalendar'
 import { StatCard, ICONOS_METRICA } from '../components/StatCard'
@@ -16,7 +16,7 @@ function mensajeError(error: unknown): string {
 }
 
 export function DashboardPage() {
-  const { cumples, hoy, config, cargando, error, refrescar, actualizadoEn } = useCumples()
+  const { cumples, hoy, config, cargando, error, refrescar, actualizadoEn, filasIgnoradas } = useCumples()
   const status = useStatus()
 
   const [rango, setRango] = useState<number | null>(null)
@@ -83,6 +83,22 @@ export function DashboardPage() {
           </Button>
         </div>
       </header>
+
+      {/* Aviso: filas de la hoja que no se pueden mostrar */}
+      {!cargando && filasIgnoradas > 0 && (
+        <div className="flex items-start gap-3 rounded-xl border border-gold/40 bg-gold-tint/70 p-3">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+          <p className="text-xs leading-relaxed text-ink-soft">
+            <strong className="font-semibold text-ink">
+              {filasIgnoradas} {filasIgnoradas === 1 ? 'fila no se muestra' : 'filas no se muestran'}
+            </strong>{' '}
+            por fecha inválida, estado distinto de «Activo» o porque no tienen ni nombre ni
+            apellido. En la hoja de cálculo, abre el menú{' '}
+            <span className="font-medium text-ink">Cumpleaños → Validar hoja</span> para ver
+            exactamente cuáles son.
+          </p>
+        </div>
+      )}
 
       {/* Métricas */}
       <section aria-label="Resumen" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">

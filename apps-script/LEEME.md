@@ -189,6 +189,23 @@ En la hoja, menú **Cumpleaños**:
 
 Si el menú no aparece, recarga la hoja.
 
+> **`verEstado` desde el editor:** solo escribe el resultado en el registro de
+> ejecución. El diálogo lo abre el menú (**Cumpleaños → Ver estado**). Si lo ejecutas
+> desde el desplegable del editor, el diálogo no se muestra y la ejecución se queda
+> esperando hasta el límite de 6 minutos.
+
+### Caché: cuánto tarda en verse un cambio
+
+El script guarda la lectura de la hoja **5 minutos** para no golpear la hoja en cada
+petición. Por eso, si editas la hoja y recargas la web, puede que aún veas los datos
+anteriores. Tres formas de forzarlo:
+
+| Forma | Alcance |
+|---|---|
+| Botón **Actualizar** en el panel | Invalida la caché del script y recarga los datos |
+| Menú **Cumpleaños → Refrescar caché** | Invalida la caché para todos |
+| Esperar 5 minutos | Se renueva sola |
+
 ---
 
 ## Problemas frecuentes
@@ -201,6 +218,9 @@ Si el menú no aparece, recarga la hoja.
 | Los cumpleaños salen un día corrido | Zona horaria distinta entre hoja y proyecto | Pon `America/Lima` en ambos |
 | No llega el correo | Destinatarios vacíos o sin permiso de Gmail | Revisa `Configuración` y los permisos del paso 4 |
 | "No se encontró la hoja" | Falta el ID guardado (los triggers no tienen hoja activa) | Ejecuta `setupSheet()` o `configurarSpreadsheetId()` desde el editor |
+| Solo aparecen algunas personas | Falta nombre y apellido, fecha inválida o estado distinto de «Activo» | El panel muestra un aviso con el número de filas; menú Cumpleaños → Validar hoja |
+| Edito la hoja y el panel no cambia | Caché de 5 minutos del script | Botón Actualizar en el panel, o menú Cumpleaños → Refrescar caché |
+| `verEstado` se queda 6 minutos y da timeout | El diálogo no se puede abrir desde el editor | Usa el menú Cumpleaños → Ver estado; desde el editor el texto está en el registro |
 
 ---
 

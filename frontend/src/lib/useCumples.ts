@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { calcularCumples, parseFechaCivil, type Cumple, type FechaCivil } from './birthdays'
-import { useBirthdays, useConfig } from './queries'
+import { useBirthdays, useConfig, useRefrescar } from './queries'
 
 /**
  * Datos de cumpleaños ya calculados y ordenados.
@@ -9,6 +9,7 @@ import { useBirthdays, useConfig } from './queries'
 export function useCumples() {
   const birthdays = useBirthdays()
   const config = useConfig()
+  const refrescar = useRefrescar()
 
   const serverToday = birthdays.data?.serverToday
   const regla = config.data?.regla29Febrero ?? '28_FEB'
@@ -31,9 +32,6 @@ export function useCumples() {
     actualizadoEn: birthdays.dataUpdatedAt,
     cargando: birthdays.isPending || config.isPending,
     error: birthdays.error ?? config.error,
-    refrescar: () => {
-      void birthdays.refetch()
-      void config.refetch()
-    },
+    refrescar,
   }
 }

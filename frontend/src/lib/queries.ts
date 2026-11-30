@@ -1,4 +1,5 @@
-import { useQuery } from '@tanstack/react-query'
+import { useCallback } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, ApiError } from './api'
 import { useAuth } from './auth'
 
@@ -10,6 +11,28 @@ function useSesionGuardia() {
 /** Cierra la sesión si el backend dice que el token ya no sirve. */
 function tratarError(error: unknown, cerrar: () => void) {
   if (error instanceof ApiError && error.esDeSesion) cerrar()
+}
+
+/**
+ * Fuerza al backend a releer la hoja y recarga todo lo que hay en pantalla.
+ *
+ * Sin esto habría que esperar hasta 5 minutos a que caduque la caché del
+ * script después de editar la hoja de cálculo.
+ */
+export function useRefrescar() {
+  const { token } = useSesionGuardia()
+  const queryClient = useQueryClient()
+
+  return useCallback(async () => {
+    if (token) {
+      try {
+        await api.refresh(token)
+      } catch {
+        // Si el token caducó, las consultas de abajo lo detectarán.
+      }
+    }
+    await queryClient.invalidateQueries()
+  }, [token, queryClient])
 }
 
 export function useBirthdays() {

@@ -1,0 +1,10 @@
+# Normaliza los finales de línea en el repositorio.
+# Apps Script y Netlify funcionan mejor con LF.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff binary
+*.woff2 binary

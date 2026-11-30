@@ -1,0 +1,29 @@
+# Dependencias
+node_modules/
+dist/
+dist-ssr/
+
+# Variables de entorno (nunca subir secretos)
+.env
+.env.local
+.env.*.local
+
+# Registros y temporales
+*.log
+npm-debug.log*
+.pnpm-debug.log*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.sw?
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Apps Script (clasp)
+apps-script/.clasprc.json
+apps-script/node_modules/

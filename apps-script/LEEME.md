@@ -121,24 +121,20 @@ Revisa también:
 
 ## Paso 6 — Crear tu usuario
 
-1. En el editor, ejecuta **`setupAuth`**.
-2. Luego ejecuta **`addAdminUser`**, pero con tus datos. En el editor no se pueden pasar
-   argumentos, así que hazlo así:
+1. En el editor de Apps Script, ejecuta **`setupAuth`** (una sola vez).
+2. Ve a la **hoja de cálculo**, recarga (F5) y abre **Cumpleaños → Crear o cambiar
+   usuario…**
+3. Rellena usuario, nombre visible y contraseña, y pulsa **Guardar**.
 
-   - Abre `Setup.gs`, ve al final y añade temporalmente:
+La contraseña debe tener **12 caracteres o más**. Se guarda como hash en las
+propiedades del script: **no se escribe en ningún archivo**.
 
-   ```js
-   function crearMiUsuario() {
-     addAdminUser('admin', 'una-contraseña-de-12-o-mas', 'Tu Nombre');
-   }
-   ```
+> ⚠️ **Nunca pongas una contraseña en un archivo del proyecto** (ni en `Setup.gs` ni en
+> un `crearMiUsuario()` temporal). Si lo haces, acaba en el historial de Git y, si el
+> repositorio es público, en Internet. Para cambiar una contraseña, usa el mismo menú:
+> si el usuario ya existe, se actualiza.
 
-   - Guarda, selecciona **`crearMiUsuario`** y ejecuta.
-   - Cuando veas "Usuario admin guardado correctamente", **borra esa función**.
-
-La contraseña debe tener **12 caracteres o más**.
-
-Para crear un segundo usuario, repite con otro nombre de usuario.
+Para crear un segundo usuario, repite el paso 2 con otro nombre de usuario.
 
 ---
 
@@ -199,6 +195,7 @@ En la hoja, menú **Cumpleaños**:
 | Enviar correo de prueba | Envía un correo real a los destinatarios |
 | Refrescar caché | Fuerza a releer la hoja |
 | Ver estado | Frecuencia, próximo envío, usuarios, trigger |
+| Crear o cambiar usuario… | Crea un usuario o cambia su contraseña sin tocar código |
 
 Si el menú no aparece, recarga la hoja.
 
@@ -245,3 +242,7 @@ anteriores. Tres formas de forzarlo:
 - Las sesiones caducan a las 12 horas y se revocan al cerrar sesión.
 - Tras 5 intentos fallidos, la cuenta se bloquea 15 minutos.
 - La hoja debe seguir siendo privada: solo compártela con quien deba editarla.
+- **El repositorio de GitHub debe ser privado.** Contiene el código del sistema y la
+  documentación; no hay contraseñas, pero tampoco hay motivo para publicarlo.
+- Nunca escribas una contraseña en un archivo del proyecto. Usa el menú
+  **Cumpleaños → Crear o cambiar usuario…**

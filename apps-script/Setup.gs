@@ -365,13 +365,32 @@ function verEstado() {
  * El diálogo NO va dentro de `verEstado` a propósito: al ejecutar esa función
  * desde el editor, `SpreadsheetApp.getUi()` se queda esperando una ventana que
  * no llega a mostrarse y la ejecución termina en timeout a los 6 minutos.
+ *
+ * Usa `showModalDialog` (el mismo mecanismo que la vista previa) en lugar de
+ * `alert`, que en algunas cuentas no llega a mostrarse.
  */
 function menuVerEstado() {
   var texto = verEstado();
+
+  var html =
+    '<!doctype html><html><head><meta charset="utf-8"><base target="_top">' +
+    '<style>' +
+    'body{margin:0;padding:16px 18px;background:#fff;color:#12212b;' +
+    'font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6}' +
+    'h2{margin:0 0 10px;font-size:15px}' +
+    'pre{margin:0;white-space:pre-wrap;word-break:break-word;' +
+    'font-family:Consolas,Menlo,monospace;font-size:12.5px;line-height:1.55}' +
+    '</style></head><body><h2>Estado del sistema</h2><pre>' +
+    escaparHtml_(texto) +
+    '</pre></body></html>';
+
   try {
-    SpreadsheetApp.getUi().alert('Estado del sistema\n\n' + texto);
+    SpreadsheetApp.getUi().showModalDialog(
+      HtmlService.createHtmlOutput(html).setWidth(640).setHeight(560),
+      'Estado del sistema',
+    );
   } catch (e) {
-    // Sin UI disponible: el texto ya está en el registro de ejecución.
+    Logger.log('No se pudo abrir el estado: ' + e);
   }
 }
 

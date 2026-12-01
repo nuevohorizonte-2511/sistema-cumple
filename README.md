@@ -99,12 +99,20 @@ nunca se guarda en el navegador.
 
 ## Estado del proyecto
 
+Sistema **desplegado y verificado en producción**.
+
 | Fase | Estado |
 |---|---|
-| 0 — Spike CORS Netlify → Apps Script | Pendiente (requiere cuenta de Google) |
-| 1 — Frontend, lógica de fechas y tests | ✅ Completada |
-| 2 — Backend Apps Script y autenticación | ✅ Código escrito · pendiente de desplegar |
-| 3 — Correo, trigger e historial | ✅ Código escrito · pendiente de desplegar |
-| 4 — Refinamiento y despliegue | Pendiente |
+| 0 — Spike CORS Netlify → Apps Script | ✅ Verificado contra el despliegue real |
+| 1 — Frontend, lógica de fechas y tests | ✅ Completada (32 tests) |
+| 2 — Backend Apps Script y autenticación | ✅ Desplegado · login real probado |
+| 3 — Correo, trigger e historial | ✅ Envío de prueba recibido por los destinatarios |
+| 4 — Refinamiento y despliegue | ✅ Netlify + Apps Script en producción |
 
-**Siguiente paso:** [`apps-script/LEEME.md`](./apps-script/LEEME.md) — instalación del backend paso a paso (15–20 min).
+Comprobado en producción: inicio de sesión con usuario y contraseña, lectura de la hoja,
+vista previa del correo, envío real a los dos destinatarios, trigger diario instalado y
+`/exec` respondiendo con CORS correcto.
+
+**Operación diaria:** todo se hace desde el menú **Cumpleaños** de la hoja (validar,
+generar IDs, vista previa, correo de prueba, refrescar caché, ver estado, usuarios).
+Los pasos de instalación están en [`apps-script/LEEME.md`](./apps-script/LEEME.md).

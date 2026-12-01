@@ -54,6 +54,19 @@ Si quieres que el proyecto declare la zona horaria y los permisos desde el inici
 Si no lo haces, no pasa nada: la zona horaria la configuras en el paso 3 y los permisos
 Google los pide solos la primera vez.
 
+> ⚠️ **`oauthScopes` es una lista blanca.** Si lo declaras, todo lo que no aparezca ahí
+> queda denegado, aunque el código lo use. Debe incluir
+> `script.container.ui`, que es el permiso de los diálogos del menú (vista previa y
+> avisos). Sin él verás:
+>
+> ```
+> Los permisos especificados no son suficientes para llamar a Ui.showModalDialog.
+> Permisos necesarios: https://www.googleapis.com/auth/script.container.ui
+> ```
+>
+> Si prefieres no mantener la lista, **borra el bloque `oauthScopes` entero**: Apps
+> Script deduce los permisos del código y se evita este tipo de error.
+
 ---
 
 ## Paso 3 — Zona horaria del proyecto
@@ -221,6 +234,7 @@ anteriores. Tres formas de forzarlo:
 | Solo aparecen algunas personas | Falta nombre y apellido, fecha inválida o estado distinto de «Activo» | El panel muestra un aviso con el número de filas; menú Cumpleaños → Validar hoja |
 | Edito la hoja y el panel no cambia | Caché de 5 minutos del script | Botón Actualizar en el panel, o menú Cumpleaños → Refrescar caché |
 | `verEstado` se queda 6 minutos y da timeout | El diálogo no se puede abrir desde el editor | Usa el menú Cumpleaños → Ver estado; desde el editor el texto está en el registro |
+| "Los permisos especificados no son suficientes para llamar a Ui.showModalDialog" | Falta `script.container.ui` en `appsscript.json` | Pega el manifiesto actualizado, guarda y vuelve a autorizar |
 
 ---
 
